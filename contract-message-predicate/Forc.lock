@@ -1,5 +1,5 @@
 [[package]]
-name = 'contract-message-predicate'
+name = 'contract_message_predicate'
 source = 'root'
 dependencies = ['std']
 
