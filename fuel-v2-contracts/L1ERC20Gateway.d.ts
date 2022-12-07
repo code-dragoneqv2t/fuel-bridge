@@ -22,9 +22,7 @@ import { TypedEventFilter, TypedEvent, TypedListener } from "./commons";
 
 interface L1ERC20GatewayInterface extends ethers.utils.Interface {
   functions: {
-    "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()": FunctionFragment;
-    "FUEL_INBOX()": FunctionFragment;
-    "FUEL_OUTBOX()": FunctionFragment;
+    "FUEL_MESSAGE_PORTAL()": FunctionFragment;
     "deposit(bytes32,address,bytes32,uint256)": FunctionFragment;
     "finalizeWithdrawal(address,address,uint256)": FunctionFragment;
     "owner()": FunctionFragment;
@@ -37,15 +35,7 @@ interface L1ERC20GatewayInterface extends ethers.utils.Interface {
   };
 
   encodeFunctionData(
-    functionFragment: "ERC20GATEWAY_MESSAGE_PREDICATE_HASH",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "FUEL_INBOX",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "FUEL_OUTBOX",
+    functionFragment: "FUEL_MESSAGE_PORTAL",
     values?: undefined
   ): string;
   encodeFunctionData(
@@ -74,12 +64,7 @@ interface L1ERC20GatewayInterface extends ethers.utils.Interface {
   encodeFunctionData(functionFragment: "unpause", values?: undefined): string;
 
   decodeFunctionResult(
-    functionFragment: "ERC20GATEWAY_MESSAGE_PREDICATE_HASH",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "FUEL_INBOX", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "FUEL_OUTBOX",
+    functionFragment: "FUEL_MESSAGE_PORTAL",
     data: BytesLike
   ): Result;
   decodeFunctionResult(functionFragment: "deposit", data: BytesLike): Result;
@@ -156,21 +141,9 @@ export class L1ERC20Gateway extends Contract {
   interface: L1ERC20GatewayInterface;
 
   functions: {
-    ERC20GATEWAY_MESSAGE_PREDICATE_HASH(
-      overrides?: CallOverrides
-    ): Promise<[string]>;
+    FUEL_MESSAGE_PORTAL(overrides?: CallOverrides): Promise<[string]>;
 
-    "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()"(
-      overrides?: CallOverrides
-    ): Promise<[string]>;
-
-    FUEL_INBOX(overrides?: CallOverrides): Promise<[string]>;
-
-    "FUEL_INBOX()"(overrides?: CallOverrides): Promise<[string]>;
-
-    FUEL_OUTBOX(overrides?: CallOverrides): Promise<[string]>;
-
-    "FUEL_OUTBOX()"(overrides?: CallOverrides): Promise<[string]>;
+    "FUEL_MESSAGE_PORTAL()"(overrides?: CallOverrides): Promise<[string]>;
 
     deposit(
       to: BytesLike,
@@ -257,21 +230,9 @@ export class L1ERC20Gateway extends Contract {
     ): Promise<ContractTransaction>;
   };
 
-  ERC20GATEWAY_MESSAGE_PREDICATE_HASH(
-    overrides?: CallOverrides
-  ): Promise<string>;
+  FUEL_MESSAGE_PORTAL(overrides?: CallOverrides): Promise<string>;
 
-  "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()"(
-    overrides?: CallOverrides
-  ): Promise<string>;
-
-  FUEL_INBOX(overrides?: CallOverrides): Promise<string>;
-
-  "FUEL_INBOX()"(overrides?: CallOverrides): Promise<string>;
-
-  FUEL_OUTBOX(overrides?: CallOverrides): Promise<string>;
-
-  "FUEL_OUTBOX()"(overrides?: CallOverrides): Promise<string>;
+  "FUEL_MESSAGE_PORTAL()"(overrides?: CallOverrides): Promise<string>;
 
   deposit(
     to: BytesLike,
@@ -358,21 +319,9 @@ export class L1ERC20Gateway extends Contract {
   ): Promise<ContractTransaction>;
 
   callStatic: {
-    ERC20GATEWAY_MESSAGE_PREDICATE_HASH(
-      overrides?: CallOverrides
-    ): Promise<string>;
+    FUEL_MESSAGE_PORTAL(overrides?: CallOverrides): Promise<string>;
 
-    "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()"(
-      overrides?: CallOverrides
-    ): Promise<string>;
-
-    FUEL_INBOX(overrides?: CallOverrides): Promise<string>;
-
-    "FUEL_INBOX()"(overrides?: CallOverrides): Promise<string>;
-
-    FUEL_OUTBOX(overrides?: CallOverrides): Promise<string>;
-
-    "FUEL_OUTBOX()"(overrides?: CallOverrides): Promise<string>;
+    "FUEL_MESSAGE_PORTAL()"(overrides?: CallOverrides): Promise<string>;
 
     deposit(
       to: BytesLike,
@@ -462,21 +411,9 @@ export class L1ERC20Gateway extends Contract {
   };
 
   estimateGas: {
-    ERC20GATEWAY_MESSAGE_PREDICATE_HASH(
-      overrides?: CallOverrides
-    ): Promise<BigNumber>;
+    FUEL_MESSAGE_PORTAL(overrides?: CallOverrides): Promise<BigNumber>;
 
-    "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()"(
-      overrides?: CallOverrides
-    ): Promise<BigNumber>;
-
-    FUEL_INBOX(overrides?: CallOverrides): Promise<BigNumber>;
-
-    "FUEL_INBOX()"(overrides?: CallOverrides): Promise<BigNumber>;
-
-    FUEL_OUTBOX(overrides?: CallOverrides): Promise<BigNumber>;
-
-    "FUEL_OUTBOX()"(overrides?: CallOverrides): Promise<BigNumber>;
+    "FUEL_MESSAGE_PORTAL()"(overrides?: CallOverrides): Promise<BigNumber>;
 
     deposit(
       to: BytesLike,
@@ -564,21 +501,13 @@ export class L1ERC20Gateway extends Contract {
   };
 
   populateTransaction: {
-    ERC20GATEWAY_MESSAGE_PREDICATE_HASH(
+    FUEL_MESSAGE_PORTAL(
       overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
 
-    "ERC20GATEWAY_MESSAGE_PREDICATE_HASH()"(
+    "FUEL_MESSAGE_PORTAL()"(
       overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
-
-    FUEL_INBOX(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    "FUEL_INBOX()"(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    FUEL_OUTBOX(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    "FUEL_OUTBOX()"(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
     deposit(
       to: BytesLike,
