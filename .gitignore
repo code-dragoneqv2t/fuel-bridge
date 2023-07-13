@@ -6,3 +6,12 @@ node_modules
 # Hardhat files
 cache
 artifacts
+
+# Cargo and Forc artifacts
+out
+target
+*/out
+*/target
+
+# Genearal dist folders
+dist
