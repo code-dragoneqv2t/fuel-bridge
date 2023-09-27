@@ -55,13 +55,11 @@ describe('Bridging ERC20 tokens', async function () {
     fuel_testToken = await getOrDeployFuelTokenContract(
       env,
       eth_testToken,
+      env.eth.fuelERC20Gateway,
       FUEL_TX_PARAMS
     );
     fuel_testContractId = fuel_testToken.id.toHexString();
     fuel_testAssetId = getTokenId(fuel_testToken);
-  });
-
-  it('Setup tokens to bridge', async () => {
     const { value: expectedTokenContractId } = await fuel_testToken.functions
       .bridged_token()
       .dryRun();
@@ -172,6 +170,7 @@ describe('Bridging ERC20 tokens', async function () {
       const newReceiverBalance = await fuelTokenReceiver.getBalance(
         fuel_testAssetId
       );
+
       expect(
         newReceiverBalance.eq(
           fuelTokenReceiverBalance.add(NUM_TOKENS / DECIMAL_DIFF)
