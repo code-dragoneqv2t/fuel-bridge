@@ -8,7 +8,7 @@ task('depositToken', 'deposits a token to Fuel')
   .addFlag('env', 'use this flag to send transactions from env var PRIVATE_KEY')
   .addFlag('i', 'use this flag to input a private key')
   .addParam('token', 'address of the Token')
-  .addParam('amount', 'amount of ETH to send (e.g. 1.0123456...')
+  .addParam('amount', 'amount of token to send (e.g. 1.0123456...')
   .addParam('recipient', 'fuel address that will receive the deposit')
   .setAction(async (taskArgs, hre) => {
     let recipient: string;
